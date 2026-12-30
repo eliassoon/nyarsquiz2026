@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nyårsquiz · Kontrollpanel</title>
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/control.css">
+    <script type="module" src="./js/control.js"></script>
+  </head>
+  <body>
+    <main class="control">
+      <div class="shell">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brandmark" aria-hidden="true">✦</div>
+            <div>
+              <h1>Nyårsquiz</h1>
+              <p>Kontrollpanel</p>
+            </div>
+          </div>
+          <div class="topactions">
+            <div class="status" id="connection" role="status">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="connectionText">TV ej ansluten</span>
+            </div>
+            <button type="button" class="btn" id="openTv">Öppna TV-vy ↗</button>
+          </div>
+        </header>
+
+        <div id="startupNotice" class="setup-banner">
+          Starta appen via den lokala servern enligt README om kontrollpanelen inte reagerar.
+        </div>
+        <noscript>JavaScript måste vara aktiverat för att quizet ska fungera.</noscript>
+        <div id="setupNotice" class="setup-banner" hidden>
+          Välj lagnamn och färger. Öppna TV-vyn, dra fönstret till TV:n och starta quizet när alla är redo.
+        </div>
+
+        <div class="layout">
+          <section class="panel" aria-labelledby="scoreHeading">
+            <p class="kicker">Poängställning</p>
+            <h2 class="section-title" id="scoreHeading">Dela ut poäng</h2>
+            <p class="sub">Välj ett lag och en poängsumma. TV:n uppdateras när du publicerar.</p>
+
+            <div class="score-select" role="group" aria-label="Välj lag">
+              <button type="button" class="team-button selected" id="teamButton0" aria-pressed="true">
+                <span class="team-name-line">
+                  <span class="team-dot" aria-hidden="true"></span>
+                  <span class="team-caption" id="cName0">Lag 1</span>
+                </span>
+                <span class="team-total" id="cScore0">0</span>
+                <span class="pt-label">poäng</span>
+              </button>
+              <button type="button" class="team-button" id="teamButton1" aria-pressed="false">
+                <span class="team-name-line">
+                  <span class="team-dot" aria-hidden="true"></span>
+                  <span class="team-caption" id="cName1">Lag 2</span>
+                </span>
+                <span class="team-total" id="cScore1">0</span>
+                <span class="pt-label">poäng</span>
+              </button>
+            </div>
+
+            <p class="step-label">Poäng</p>
+            <div class="modebar" role="group" aria-label="Typ av poängändring">
+              <button type="button" id="modeAdd" class="active" aria-pressed="true">Lägg till poäng</button>
+              <button type="button" id="modeTotal" aria-pressed="false">Ändra totalpoäng</button>
+            </div>
+
+            <form id="scoreForm">
+              <div class="presets" id="presets">
+                <button type="button" class="preset" data-value="50" aria-pressed="false">+50</button>
+                <button type="button" class="preset" data-value="100" aria-pressed="false">+100</button>
+                <button type="button" class="preset" data-value="150" aria-pressed="false">+150</button>
+                <button type="button" class="preset" data-value="200" aria-pressed="false">+200</button>
+              </div>
+              <div class="amount-row" id="amountRow">
+                <label id="amountLabel" for="amount">Eget antal</label>
+                <input id="amount" type="number" step="1" autocomplete="off" placeholder="Ange poäng" inputmode="numeric">
+              </div>
+              <div class="projection">
+                <span>Ny totalpoäng</span>
+                <strong id="projected">—</strong>
+              </div>
+              <button type="submit" class="btn primary wide" id="publish" disabled>Publicera poäng</button>
+              <p id="feedback" class="feedback" role="status"></p>
+            </form>
+          </section>
+
+          <aside>
+            <section class="panel stage-preview">
+              <div class="mini" aria-hidden="true">
+                <div class="mini-inner" id="miniInner"></div>
+              </div>
+              <div class="mini-actions">
+                <div class="mini-header">
+                  <h2>TV-skärm</h2>
+                  <span class="phase" id="phase">Startskärm</span>
+                </div>
+                <button type="button" class="btn primary wide" id="startQuiz">Starta quizet</button>
+                <button type="button" class="btn primary wide" id="finishQuiz" hidden>Avsluta och fira vinnaren</button>
+                <button type="button" class="btn wide" id="backBoard" hidden>Återgå till poängtavlan</button>
+                <button type="button" class="btn wide" id="replayWinner" hidden>Spela upp firandet igen</button>
+                <p class="hint">Flytta TV-fönstret till din utökade skärm. Tryck F11 eller välj helskärm på TV-vyn.</p>
+              </div>
+            </section>
+
+            <details class="panel" id="settings" open>
+              <summary>Laginställningar</summary>
+              <div class="settings-list">
+                <div class="settings-row">
+                  <div>
+                    <label for="name0">Lagnamn 1</label>
+                    <input id="name0" type="text" maxlength="60" placeholder="Lag 1">
+                  </div>
+                  <div>
+                    <label for="color0">Färg</label>
+                    <input id="color0" type="color" value="#49d9c2">
+                  </div>
+                </div>
+                <div class="settings-row">
+                  <div>
+                    <label for="name1">Lagnamn 2</label>
+                    <input id="name1" type="text" maxlength="60" placeholder="Lag 2">
+                  </div>
+                  <div>
+                    <label for="color1">Färg</label>
+                    <input id="color1" type="color" value="#ef80b8">
+                  </div>
+                </div>
+              </div>
+              <button type="button" id="saveTeams" class="btn wide">Spara lag</button>
+            </details>
+          </aside>
+        </div>
+
+        <footer class="footer">
+          <span id="storageStatus">Poängen sparas lokalt i webbläsaren.</span>
+          <button type="button" class="linkbutton" id="resetQuiz">Starta om quizet</button>
+        </footer>
+      </div>
+
+      <dialog id="confirmDialog" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogText"></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="dialogCancel">Avbryt</button>
+          <button type="button" class="btn primary" id="dialogConfirm">Bekräfta</button>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>

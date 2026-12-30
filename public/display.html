@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nyårsquiz · TV</title>
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/display.css">
+    <script type="module" src="./js/display.js"></script>
+  </head>
+  <body>
+    <main id="tv" class="tv">
+      <div class="tv-bg" aria-hidden="true"></div>
+      <div class="frame" aria-hidden="true">
+        <i class="corner tl"></i>
+        <i class="corner tr"></i>
+        <i class="corner br"></i>
+        <i class="corner bl"></i>
+      </div>
+      <canvas id="particles" aria-hidden="true"></canvas>
+
+      <section id="welcomeScene" class="scene welcome">
+        <div class="ornament" aria-hidden="true">✦</div>
+        <h1 class="gold-text">Gott nytt år!</h1>
+        <p class="welcome-sub">Välkomna till kvällens nyårsquiz</p>
+        <div class="welcome-teams">
+          <span class="welcome-team" id="wName0">Lag 1</span>
+          <span class="vs">vs.</span>
+          <span class="welcome-team" id="wName1">Lag 2</span>
+        </div>
+      </section>
+
+      <section id="boardScene" class="scene board" hidden>
+        <h1 class="board-title gold-text">Nyårsquiz</h1>
+        <div class="ornament" aria-hidden="true">✦</div>
+        <div class="scoreboard">
+          <article class="score-card" id="card0">
+            <h2 class="score-name" id="tName0"></h2>
+            <div class="score-number" id="tScore0">0</div>
+            <div class="score-unit">poäng</div>
+          </article>
+          <article class="score-card" id="card1">
+            <h2 class="score-name" id="tName1"></h2>
+            <div class="score-number" id="tScore1">0</div>
+            <div class="score-unit">poäng</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="winnerScene" class="scene winner" hidden>
+        <div class="ornament" aria-hidden="true">✦</div>
+        <p class="overline">Nyårsquiz</p>
+        <h1 class="gold-text" id="winnerHeading">Kvällens vinnare!</h1>
+        <div class="winner-names" id="winnerNames"></div>
+        <p class="winner-points" id="winnerPoints"></p>
+      </section>
+
+      <button type="button" class="fullscreen" id="fullscreen">Helskärm ⛶</button>
+    </main>
+  </body>
+</html>

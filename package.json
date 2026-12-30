@@ -1,0 +1,14 @@
+{
+  "name": "nyarsquiz",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lokal kontrollpanel och TV-poängställning för nyårsquiz.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
